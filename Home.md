@@ -2,7 +2,11 @@
 
 ## Implementations
 
-TODO: links to implementation-specific information and configuration
+Looking for implementation-specific configuration?  Here you go!
+
+- [RethinkDB](https://github.com/danieljsummers/Nancy.Session.Persistable/wiki/RethinkDB-Provider)
+- [MongoDB](https://github.com/danieljsummers/Nancy.Session.Persistable/wiki/MongoDB-Provider)
+- [InMemory](https://github.com/danieljsummers/Nancy.Session.Persistable/wiki/InMemory-Provider)
 
 ## Common Usage
 
