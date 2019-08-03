@@ -18,21 +18,23 @@ namespace ExampleNancyApp
     using Nancy.Session.RavenDB;
     using Nancy.TinyIoc;
     using Raven.Client.Documents;
+    using System;
 
     public class ApplicationBootstrapper : DefaultNancyBootstrapper
     {
-        public static IDocumentStore DocStore = Lazy<IDocumentStore>(() => {
+        public static IDocumentStore DocStore = new Lazy<IDocumentStore>(() =>
+        {
             var store = new DocumentStore();
-            // configure options
+            // configure store
             return store.Initialize();
-        });
+        }).Value;
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             base.ApplicationStartup(container, pipelines);
 
-            // Register the connection
-            container.Register(DocStore.Value);
+            // Register the document store
+            container.Register(DocStore);
 
             // Register the session store
             PersistableSessions.Enable(pipelines,
