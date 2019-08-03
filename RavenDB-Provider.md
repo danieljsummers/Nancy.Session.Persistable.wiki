@@ -78,7 +78,7 @@ type ApplicationBootstrapper() =
 Imports Nancy
 Imports Nancy.Bootstrapper
 Imports Nancy.Session.Persistable
-Imports Nancy.Session.RavneDB
+Imports Nancy.Session.RavenDB
 Imports Nancy.TinyIoc
 Imports Raven.Client.Documents
 
@@ -87,18 +87,23 @@ Namespace ExampleNancyApp
     Public Class ApplicationBootstrapper
         Inherits DefaultNancyBootstrapper
 
-        Public Shared DocStore As IDocumentStore = ' TODO: get syntax
+        Private Shared Function InitStore() As IDocumentStore
+            Dim store = New DocumentStore()
+            Return store.Initialize()
+        End Function
+
+        Public Shared DocStore As IDocumentStore = New Lazy(Of IDocumentStore)(InitStore).Value
 
         Protected Overrides Sub ApplicationStartup(container As TinyIoCContainer, pipelines As IPipelines)
             MyBase.ApplicationStartup(container, pipelines)
-            ' Register the connection
-            container.Register(DocStore)
+            ' Register the document store
+            container.Register(Of IDocumentStore)(DocStore)
             ' Register the session store
-            PersistableSessions.Enable(pipelines, New RavenDBSessionConfiguration(container.Resolve(Of IDocumentStore)))
+            PersistableSessions.Enable(pipelines,
+                                       New RavenDBSessionConfiguration(container.Resolve(Of IDocumentStore)))
+
         End Sub
-
     End Class
-
 End Namespace
 ```
 
