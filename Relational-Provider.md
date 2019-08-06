@@ -8,11 +8,31 @@ A relational database-backed persistable session store for use with [Nancy](http
 
 ## Enabling the Provider
 
-The key to this provider is the `DbProviderFactory` type; this allows the project to create connections to various databases, utilizing the implementation specified when the store is set up. This is generally implemented as an `.Instance` property on the strongly typed provider. The examples below configure a SQLite session store.
+The key to this provider is the `DbProviderFactory` type; this allows the project to create connections to various databases, utilizing the implementation specified when the store is set up. This is generally implemented as an `.Instance` property on the strongly typed provider. The examples below configure a SQLite session store, assuming that the connection string is contained in the configuration as `SessionDB`.
 
 ### C# Example #
 ```csharp
-// TODO
+namespace ExampleNancyApp
+{
+    using Nancy;
+    using Nancy.Bootstrapper;
+    using Nancy.Session.Persistable;
+    using Nancy.Session.Relational;
+    using Nancy.TinyIoc;
+    using System.Data.SQLite;
+
+    public class ApplicationBootstrapper : DefaultNancyBootstrapper
+    {
+        protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
+        {
+            base.ApplicationStartup(container, pipelines);
+
+            // Register the session store
+            PersistableSessions.Enable(pipelines,
+                new RelationalSessionConfiguration(SQLiteFactory.Instance, "SessionDB"));
+        }
+    }
+}
 ```
 ### F# Example #
 
