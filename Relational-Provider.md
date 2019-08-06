@@ -1,7 +1,5 @@
 # Nancy.Session.Relational
 
-**NOTE: In writing this how-to, I discovered that the constructor for the options does not allow all the configuration that is necessary. Version 0.9.9 will address this problem, and this in-work document will be completed.**
-
 A relational database-backed persistable session store for use with [Nancy](http://nancyfx.org). This version supports Microsoft SQL Server, PostgreSQL, MySQL, and SQLite. _(If there is another relational store that implements the standard ADO interfaces, feel free to submit an issue to add it.)_
 
 *(This is a community project with no formal relationships with the awesome Nancy project or any of these fine relational database vendors.)*
@@ -83,7 +81,9 @@ End Namespace
 
 ## Configure It
 
-The `DbProviderFactory` and connection string are two required parameters. In addition to the [options provided by Nancy.Session.Persistable](https://github.com/danieljsummers/Nancy.Session.Persistable/wiki#common-configuration), the following options are available ([SDHP](https://github.com/NancyFx/Nancy#the-super-duper-happy-path) uses all the defaults):
+The `DbProviderFactory` and connection string are two required parameters. In addition to being able to pass a connection string name, you can also pass the connection string proper; if the name contains an equals sign (`=`), it will be treated as the actual connection string instead of a name to be looked up.
+
+On top of the [options provided by Nancy.Session.Persistable](https://github.com/danieljsummers/Nancy.Session.Persistable/wiki#common-configuration), the following options can be configured ([SDHP](https://github.com/NancyFx/Nancy#the-super-duper-happy-path) uses all the defaults):
 
 * **Table** (string - default: "NancySession")
 
