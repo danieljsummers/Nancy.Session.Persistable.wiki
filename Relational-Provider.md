@@ -43,25 +43,16 @@ module ExampleNancyApp
 open Nancy
 open Nancy.Bootstrapper
 open Nancy.Session.Persistable
-open Nancy.Session.RavenDB
-open Raven.Client.Documents
-
-/// Set up a database connection
-let docStore = lazy (() ->
-    let store = new DocumentStore()
-    // configure options
-    store.Initialize())
+open Nancy.Session.Relational
+open System.Data.SQLite
 
 type ApplicationBootstrapper() =
   inherit DefaultNancyBootstrapper()
   override this.ApplicationStartup (container, pipelines) =
     base.ApplicationStartup (container, pipelines)
-    // RavenDB connection
-    container.Register<IDocumentStore>(docStore.Force ())
-    |> ignore
     // Sessions
     PersistableSessions.Enable
-      (pipelines, RavenDBSessionConfiguration(container.Resolve<IDocumentStore>()))
+      (pipelines, RelationalSessionConfiguration(SQLiteFactory.Instance, "SessionDB"))
 ```
 
 ### VB.NET Example
@@ -82,10 +73,8 @@ Namespace ExampleNancyApp
 
         Protected Overrides Sub ApplicationStartup(container As TinyIoCContainer, pipelines As IPipelines)
             MyBase.ApplicationStartup(container, pipelines)
-            Dim connStr = ConfigurationManager.ConnectionStrings("SQLite").ConnectionString
-            Dim sessCfg = New RelationalSessionConfiguration(SQLiteFactory.Instance, connStr)
             ' Register the session store
-            PersistableSessions.Enable(pipelines, sessCfg)
+            PersistableSessions.Enable(pipelines, New RelationalSessionConfiguration(SQLiteFactory.Instance, "SessionDB"))
 
         End Sub
     End Class
